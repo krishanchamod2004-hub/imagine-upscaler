@@ -1,0 +1,22 @@
+{
+  "product": "IMAGINE",
+  "version": "2.0.0",
+  "release_date": "2026-12-02",
+  "platform": "Windows 10 / Windows 11 (64-bit)",
+  "architecture": "x64",
+  "filename": "IMAGINE-Windows-x64-Setup.zip",
+  "file_size_bytes": 413777346,
+  "file_size_formatted": "394.6 MB",
+  "sha256": "69cf2c90056d57c36f544688495118e64ea8a75c46771892aa163d315fca5474",
+  "download_url": "/api/website/download",
+  "release_page_url": "",
+  "available": true,
+  "release_notes": [
+    "Added full AI Video Upscaling workspace powered by FFmpeg 7.1 and Real-ESRGAN NCNN Vulkan.",
+    "Added 720p, 1080p, 1440p, and 4K video output presets with 2x / 4x AI upscaling.",
+    "Added audio stream preservation (copy / AAC) and VFR-to-CFR timestamp synchronization.",
+    "Added Batch Video Queue and Video Processing History.",
+    "Universal Windows GPU detection (NVIDIA, AMD, Intel Vulkan) with automatic tile sizing and CPU fallback.",
+    "Thread-safe native Windows file picker and high-resolution image preview."
+  ]
+}

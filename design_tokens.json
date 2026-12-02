@@ -1,0 +1,63 @@
+{
+  "$schema": "https://imagine.local/design-tokens.schema.json",
+  "brand": "IMAGINE",
+  "inspiration": "SaaS UI (semantic tokens, hairline borders, composable variants, low-end friendly)",
+  "colors": {
+    "bg": {
+      "canvas": "#F4F7FC",
+      "subtle": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "muted": "#EEF2F7",
+      "selected": "#EEF2FF"
+    },
+    "fg": {
+      "default": "#192957",
+      "muted": "#64748B",
+      "subtle": "#94A3B8",
+      "onBrand": "#FFFFFF"
+    },
+    "accent": {
+      "primary": "#4969E8",
+      "primaryHover": "#5876F0",
+      "secondary": "#8278E9",
+      "navy": "#192957"
+    },
+    "border": {
+      "default": "#E2E8F0",
+      "subtle": "#EDF2F7",
+      "focus": "#4969E8"
+    },
+    "status": {
+      "success": "#00AD83",
+      "successBg": "#ECFDF5",
+      "warning": "#ED8936",
+      "warningBg": "#FFF7ED",
+      "error": "#E53E3E",
+      "errorBg": "#FEF2F2",
+      "info": "#4969E8",
+      "infoBg": "#EEF2FF"
+    }
+  },
+  "radii": {
+    "sm": 6,
+    "md": 8,
+    "lg": 12,
+    "xl": 14,
+    "full": 9999
+  },
+  "spacing": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "12": 48
+  },
+  "shadows": {
+    "xs": "0 1px 2px rgba(25, 41, 87, 0.04)",
+    "sm": "0 2px 6px rgba(25, 41, 87, 0.05)",
+    "md": "0 8px 20px rgba(25, 41, 87, 0.08)"
+  }
+}

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMAGINE — AI Image &amp; Video Upscaler for Windows</title>
+  <meta name="description" content="Transform Every Pixel. Elevate Every Frame. IMAGINE is a local AI Image & Video Upscaler desktop application for Windows 10 and Windows 11." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- SaaS Navigation Bar -->
+  <header class="sui-header">
+    <div class="container sui-header-inner">
+      <a href="#home" class="brand" aria-label="IMAGINE Home">
+        <img src="assets/logo.png" alt="IMAGINE Logo" class="brand-logo-img" />
+        <span class="brand-name">IMAGINE</span>
+        <span class="brand-tag">PRO</span>
+      </a>
+
+      <nav class="sui-nav" id="navLinks" aria-label="Main Navigation">
+        <a href="#showcase">Product</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="sui-header-actions">
+        <a href="#download" class="sui-btn sui-btn--primary sui-btn--sm">Download App</a>
+        <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Centered Editorial SaaS Hero + Full-Width Desktop App Showcase -->
+    <section class="sui-hero" id="home">
+      <div class="container">
+        <div class="sui-hero-center">
+          <span class="sui-badge sui-badge--brand">IMAGINE v2.0.0 &bull; Windows 10 / 11 (64-bit)</span>
+          <h1>AI-Powered <span>Image &amp; Video</span> Upscaling.</h1>
+          <p class="sui-hero-sub">
+            Transform Every Pixel. Elevate Every Frame. Local Real-ESRGAN NCNN Vulkan and FFmpeg 7.1 enhancement built for Windows desktops—from 4 GB low-end PCs to high-VRAM workstations.
+          </p>
+          <div class="sui-hero-ctas">
+            <a href="#download" class="sui-btn sui-btn--primary sui-btn--lg">Download for Windows</a>
+            <a href="#showcase" class="sui-btn sui-btn--secondary sui-btn--lg">Explore Product</a>
+          </div>
+          <div class="sui-compat-strip">
+            <span>Vulkan GPU (NVIDIA / AMD / Intel)</span>
+            <span>&bull;</span>
+            <span>Automatic CPU Fallback</span>
+            <span>&bull;</span>
+            <span>100% Local Processing</span>
+          </div>
+        </div>
+
+        <!-- Faithful Interactive IMAGINE Desktop Studio Window -->
+        <div class="studio-frame" aria-label="IMAGINE Desktop Studio Preview">
+          <div class="studio-titlebar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span>IMAGINE &mdash; AI Image &amp; Video Upscaler</span>
+            <span class="sui-badge sui-badge--success" id="heroResChip">Balanced &bull; Tile 200</span>
+          </div>
+          <div class="studio-shell">
+            <aside class="studio-sidebar">
+              <button class="studio-nav-item active" data-hero-tab="image">Image Upscaler</button>
+              <button class="studio-nav-item" data-hero-tab="video">Video Upscaler</button>
+              <button class="studio-nav-item" data-hero-tab="batch">Batch Processing</button>
+              <button class="studio-nav-item" data-hero-tab="lowres">Low Resource Mode</button>
+              <button class="studio-nav-item" disabled>Processing History</button>
+              <button class="studio-nav-item" disabled>AI Models</button>
+              <button class="studio-nav-item" disabled>Settings</button>
+            </aside>
+
+            <div class="studio-main">
+              <div class="studio-toolbar">
+                <strong id="heroViewTitle" style="font-size:0.84rem;">Image Upscaler Workspace</strong>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="sui-badge" id="heroModeBadge">Before / After Split</span>
+                  <span class="sui-badge sui-badge--brand" id="heroScaleBadge">2&times; Scale</span>
+                </div>
+              </div>
+              <div class="studio-canvas">
+                <img src="assets/demo-after.jpg" alt="IMAGINE upscaled demonstration output" />
+                <div class="studio-canvas-split">
+                  <img src="assets/demo-before.jpg" alt="IMAGINE original demonstration input" />
+                </div>
+                <div class="studio-divider"></div>
+              </div>
+              <div class="studio-meta-bar">
+                <div><small>Input</small><strong id="heroMetaIn">1254 &times; 1254 (PNG)</strong></div>
+                <div><small>Target Output</small><strong id="heroMetaOut">2508 &times; 2508</strong></div>
+                <div><small>Pipeline</small><strong id="heroMetaPipe">RealESRGAN x4plus</strong></div>
+                <div><small>Safety</small><strong id="heroMetaSafe">sRGB &bull; Safe EXIF</strong></div>
+              </div>
+            </div>
+
+            <aside class="studio-inspector">
+              <div class="inspector-group">
+                <label>Processing Mode</label>
+                <div class="inspector-box"><span>Engine</span><span id="inspEngine">Vulkan GPU AI</span></div>
+              </div>
+              <div class="inspector-group">
+                <label>AI Model</label>
+                <div class="inspector-box"><span>Model</span><span id="inspModel">RealESRGAN x4plus</span></div>
+              </div>
+              <div class="inspector-group">
+                <label>Hardware &amp; Tiling</label>
+                <div class="inspector-box"><span>Adaptive Tile</span><span id="inspTile">200 px</span></div>
+              </div>
+              <div class="inspector-group">
+                <label>Export Settings</label>
+                <div class="inspector-box"><span>Output</span><span id="inspExport">JPEG 95% (sRGB)</span></div>
+              </div>
+              <div style="margin-top:auto;">
+                <a href="#download" class="sui-btn sui-btn--primary" style="width:100%;">Get Desktop App</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Area Tabbed Product Showcase -->
+    <section class="sui-section" id="showcase">
+      <div class="container">
+        <div class="sui-section-head">
+          <span class="sui-badge sui-badge--brand">Product Showcase</span>
+          <h2>One Creative Studio for Images, Videos &amp; Batches.</h2>
+          <p>Switch between the six core workspaces and capabilities built directly into IMAGINE.</p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist">
+          <button class="showcase-tab active" data-tab="img" role="tab">1. Image Upscaler</button>
+          <button class="showcase-tab" data-tab="vid" role="tab">2. Video Upscaler</button>
+          <button class="showcase-tab" data-tab="cmp" role="tab">3. Before / After Slider</button>
+          <button class="showcase-tab" data-tab="batch" role="tab">4. Batch Processing</button>
+          <button class="showcase-tab" data-tab="gpu" role="tab">5. GPU &amp; CPU Fallback</button>
+          <button class="showcase-tab" data-tab="low" role="tab">6. Low Resource Mode</button>
+        </div>
+
+        <!-- Tab 1: Image Upscaler -->
+        <div class="showcase-panel active" id="panel-img">
+          <div class="showcase-grid">
+            <div>
+              <h3 style="font-size:1.45rem; font-weight:800;">Bring Every Image Into Focus.</h3>
+              <p style="color:var(--fg-muted); margin-top:8px;">
+                High-precision 2&times; and 4&times; AI super-resolution for photography, digital art, and transparent PNGs.
+              </p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Formats:</strong> JPG, JPEG, PNG (transparent RGBA), WEBP, BMP, TIFF</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Models:</strong> RealESRGAN x4plus, RealESRGAN anime, RealESRNet x4plus</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Color &amp; Metadata:</strong> sRGB IEC61966-2.1 conversion &amp; Safe EXIF mode</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Preview:</strong> Zoomable checkerboard canvas + aligned Before / After split</span></li>
+              </ul>
+            </div>
+            <div class="pipeline-box">
+              <div class="pipeline-step"><span>1. Safe Decode &amp; EXIF Transpose</span><span class="sui-badge">Pillow</span></div>
+              <div class="pipeline-step"><span>2. Adaptive VRAM Tile Inference</span><span class="sui-badge sui-badge--brand">Vulkan AI</span></div>
+              <div class="pipeline-step"><span>3. OOM Auto-Retry &amp; CPU Fallback</span><span class="sui-badge sui-badge--success">Resilient</span></div>
+              <div class="pipeline-step"><span>4. sRGB Profile &amp; Safe Metadata Export</span><span class="sui-badge">4MP&ndash;100MP</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Video Upscaler -->
+        <div class="showcase-panel" id="panel-vid">
+          <div class="showcase-grid">
+            <div>
+              <h3 style="font-size:1.45rem; font-weight:800;">Every Frame. Sharper Than Ever.</h3>
+              <p style="color:var(--fg-muted); margin-top:8px;">
+                Genuine frame-by-frame AI enhancement powered by FFmpeg 7.1 and Real-ESRGAN NCNN Vulkan with audio preservation.
+              </p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Resolutions:</strong> Original &times; Scale, 720p, 1080p, 1440p, 4K UHD</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Audio Sync:</strong> Lossless audio copy or AAC 192k + VFR normalization</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Controls:</strong> AI strength, noise reduction, sharpening, deblocking, CRF/bitrate</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Player:</strong> Play/pause, timeline seek, -1f/+1f frame step, before/after frame compare</span></li>
+              </ul>
+            </div>
+            <div class="pipeline-box">
+              <div class="pipeline-step"><span>1. FFmpeg Stream Inspect &amp; Audio Extract</span><span class="sui-badge">MP4/MOV/MKV</span></div>
+              <div class="pipeline-step"><span>2. Bounded Streaming Frame Batches</span><span class="sui-badge sui-badge--brand">Low RAM</span></div>
+              <div class="pipeline-step"><span>3. Real-ESRGAN Batch Frame Inference</span><span class="sui-badge sui-badge--brand">Vulkan AI</span></div>
+              <div class="pipeline-step"><span>4. H.264 / H.265 / MKV Incremental Encode</span><span class="sui-badge sui-badge--success">A/V Synced</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Interactive Before / After Comparison -->
+        <div class="showcase-panel" id="panel-cmp">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <span class="sui-badge sui-badge--brand">Demonstration Example &mdash; Simulated Low-Res vs High-Res Sample</span>
+            <button class="sui-btn sui-btn--secondary sui-btn--sm" id="zoomToggleBtn">2&times; Detail Zoom</button>
+          </div>
+          <div class="compare-viewport" id="compareViewport" tabindex="0" role="slider" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <img src="assets/demo-after.jpg" alt="High-resolution demonstration example" />
+            <div class="compare-before-wrap" id="compareBeforeWrap">
+              <img src="assets/demo-before.jpg" alt="Low-resolution demonstration example" />
+            </div>
+            <div class="compare-divider" id="compareDivider"></div>
+            <div class="compare-handle" id="compareHandle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+            </div>
+            <span class="compare-label left">Original Sample (360 &times; 202)</span>
+            <span class="compare-label right">Enhanced Demo (1600 &times; 900)</span>
+          </div>
+        </div>
+
+        <!-- Tab 4: Batch Processing -->
+        <div class="showcase-panel" id="panel-batch">
+          <div class="showcase-grid">
+            <div>
+              <h3 style="font-size:1.45rem; font-weight:800;">Sequential Image &amp; Video Queues.</h3>
+              <p style="color:var(--fg-muted); margin-top:8px;">
+                Import multiple files or entire folders and process them sequentially to prevent GPU memory exhaustion.
+              </p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Dual Mode:</strong> Dedicated Image Batch &amp; Video Batch queues</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Live Tracking:</strong> Per-item progress, overall progress, and cancellation</span></li>
+              </ul>
+            </div>
+            <div class="pipeline-box">
+              <div class="pipeline-step"><span>clip_01_720p.mp4 &rarr; 1080p</span><span class="sui-badge sui-badge--success">Complete</span></div>
+              <div class="pipeline-step"><span>clip_02_1080p.mov &rarr; 4K</span><span class="sui-badge sui-badge--brand">Processing 64%</span></div>
+              <div class="pipeline-step"><span>clip_03_archive.mkv &rarr; 1080p</span><span class="sui-badge">Queued</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: GPU Acceleration & CPU Fallback -->
+        <div class="showcase-panel" id="panel-gpu">
+          <div class="showcase-grid">
+            <div>
+              <h3 style="font-size:1.45rem; font-weight:800;">Universal Hardware Compatibility.</h3>
+              <p style="color:var(--fg-muted); margin-top:8px;">
+                Automatically detects NVIDIA, AMD, and Intel GPUs via Vulkan, tunes tile size to VRAM, and falls back to CPU Lanczos if needed.
+              </p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>OOM Protection:</strong> Automatically halves tile size down to 32 px on allocation errors</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>CPU Fallback:</strong> Guaranteed completion even without a Vulkan GPU</span></li>
+              </ul>
+            </div>
+            <div class="pipeline-box">
+              <div class="pipeline-step"><span>&ge; 12 GB VRAM</span><span class="sui-badge sui-badge--brand">Tile 400</span></div>
+              <div class="pipeline-step"><span>4&ndash;8 GB VRAM</span><span class="sui-badge sui-badge--brand">Tile 200&ndash;320</span></div>
+              <div class="pipeline-step"><span>2 GB VRAM / Integrated GPU</span><span class="sui-badge">Tile 64&ndash;100</span></div>
+              <div class="pipeline-step"><span>No Vulkan GPU</span><span class="sui-badge sui-badge--success">CPU Lanczos Fallback</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Low Resource Mode -->
+        <div class="showcase-panel" id="panel-low">
+          <div class="showcase-grid">
+            <div>
+              <h3 style="font-size:1.45rem; font-weight:800;">Built for Low-End Desktops Too.</h3>
+              <p style="color:var(--fg-muted); margin-top:8px;">
+                Centralized ResourceManager enforces bounded queues, background subprocess priority, and active RAM pressure checks.
+              </p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>4 Profiles:</strong> Ultra Low Resource, Low Resource, Balanced, Performance</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Quality Intact:</strong> Reduces memory footprint without degrading output resolution</span></li>
+              </ul>
+            </div>
+            <div class="pipeline-box">
+              <div class="pipeline-step"><span>Ultra Low (4 GB RAM)</span><span class="sui-badge">Tile 64 &bull; Batch 2 &bull; 1 Thread</span></div>
+              <div class="pipeline-step"><span>Low Resource (8 GB RAM)</span><span class="sui-badge">Tile 100 &bull; Batch 4 &bull; 2 Threads</span></div>
+              <div class="pipeline-step"><span>Balanced</span><span class="sui-badge sui-badge--brand">Tile 200 &bull; Batch 8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Feature Grid -->
+    <section class="sui-section sui-section--subtle" id="features">
+      <div class="container">
+        <div class="sui-section-head sui-section-head--center">
+          <span class="sui-badge sui-badge--brand">Capabilities</span>
+          <h2>Everything Built Into the Desktop Studio</h2>
+          <p>Every feature listed here is implemented and tested in the IMAGINE Windows application.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="sui-card">
+            <div class="sui-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+            <h3>AI Image Upscaling</h3>
+            <p>2&times; and 4&times; neural upscaling for JPG, PNG, WEBP, BMP, and TIFF with sRGB and Safe EXIF export.</p>
+          </article>
+          <article class="sui-card">
+            <div class="sui-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+            <h3>AI Video Upscaling</h3>
+            <p>Frame-by-frame Real-ESRGAN enhancement with FFmpeg 7.1 decoding, H.264/H.265/MKV encoding, and audio sync.</p>
+          </article>
+          <article class="sui-card">
+            <div class="sui-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>Batch Processing</h3>
+            <p>Process multiple images or videos sequentially with per-job progress, cancellation, and folder import.</p>
+          </article>
+          <article class="sui-card">
+            <div class="sui-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <h3>Universal Vulkan + CPU</h3>
+            <p>Works across NVIDIA, AMD, and Intel GPUs with automatic OOM tile recovery and CPU Lanczos fallback.</p>
+          </article>
+          <article class="sui-card">
+            <div class="sui-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <h3>Processing History</h3>
+            <p>Persistent audit log for images and videos with resolution, model, codec, duration, and quick file open.</p>
+          </article>
+          <article class="sui-card">
+            <div class="sui-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/><circle cx="4" cy="11" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="20" cy="13" r="2"/></svg></div>
+            <h3>Low-Resource Guard</h3>
+            <p>Live RAM/CPU monitor, Ultra Low &amp; Low Resource profiles, bounded video batches, and disk-space checks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="sui-section" id="workflow">
+      <div class="container">
+        <div class="sui-section-head sui-section-head--center">
+          <span class="sui-badge sui-badge--brand">How It Works</span>
+          <h2>Import &rarr; AI Enhance &rarr; Export</h2>
+          <p>A streamlined three-step workflow designed for speed, reliability, and local privacy.</p>
+        </div>
+        <div class="workflow-grid">
+          <div class="sui-card">
+            <span class="sui-badge sui-badge--brand">Step 01</span>
+            <h3 style="margin-top:12px;">Import</h3>
+            <p>Select images, videos, or batch folders via the native Windows file picker or drag-and-drop.</p>
+          </div>
+          <div class="sui-card">
+            <span class="sui-badge sui-badge--brand">Step 02</span>
+            <h3 style="margin-top:12px;">AI Enhance</h3>
+            <p>Real-ESRGAN NCNN Vulkan processes tiles or streaming video batches safely within your hardware budget.</p>
+          </div>
+          <div class="sui-card">
+            <span class="sui-badge sui-badge--brand">Step 03</span>
+            <h3 style="margin-top:12px;">Export</h3>
+            <p>Compare Before &amp; After results and export sRGB images or audio-synced 1080p/4K MP4 &amp; MKV videos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Requirements Table -->
+    <section class="sui-section sui-section--subtle" id="requirements">
+      <div class="container">
+        <div class="sui-section-head">
+          <span class="sui-badge sui-badge--brand">System Requirements</span>
+          <h2>Minimum &amp; Recommended Specifications</h2>
+          <p>Engineered to run on 4 GB low-end systems as well as dedicated GPU workstations.</p>
+        </div>
+
+        <div class="req-table-wrap">
+          <table class="req-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Minimum (Ultra Low / Low Profile)</th>
+                <th>Recommended (Balanced / Performance)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Operating System</td>
+                <td>Windows 10 (64-bit)</td>
+                <td>Windows 10 / Windows 11 (64-bit)</td>
+              </tr>
+              <tr>
+                <td>Processor (CPU)</td>
+                <td>64-bit x86_64 Dual-Core</td>
+                <td>64-bit x86_64 Quad-Core or higher</td>
+              </tr>
+              <tr>
+                <td>Memory (RAM)</td>
+                <td>4 GB RAM (Ultra Low Profile)</td>
+                <td>8 GB &ndash; 16 GB+ RAM (for 4K video)</td>
+              </tr>
+              <tr>
+                <td>Graphics (GPU)</td>
+                <td>Integrated GPU or CPU Fallback</td>
+                <td>Vulkan-compatible GPU (NVIDIA, AMD, or Intel)</td>
+              </tr>
+              <tr>
+                <td>Storage</td>
+                <td>1.5 GB free disk space</td>
+                <td>5 GB+ SSD free space for video temp batches</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows Download Section -->
+    <section class="sui-section" id="download">
+      <div class="container">
+        <div class="download-card">
+          <div>
+            <span class="sui-badge sui-badge--brand">Official Windows Release</span>
+            <h2 style="font-size:2rem; font-weight:800; margin-top:12px;">Get IMAGINE for Windows</h2>
+            <p style="color:var(--fg-muted); margin-top:8px;">
+              Your local AI-powered image and video enhancement studio. No Python, Flutter SDK, or FFmpeg installation required.
+            </p>
+
+            <div class="meta-grid">
+              <div class="meta-cell"><small>Version</small><strong id="relVersion">Loading...</strong></div>
+              <div class="meta-cell"><small>Installer Size</small><strong id="relSize">Loading...</strong></div>
+              <div class="meta-cell"><small>Release Date</small><strong id="relDate">Loading...</strong></div>
+              <div class="meta-cell"><small>Supported OS</small><strong id="relPlatform">Windows 10 / 11 (64-bit)</strong></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <button class="sui-btn sui-btn--primary sui-btn--lg" id="downloadBtn">
+                <span id="downloadBtnText">DOWNLOAD FOR WINDOWS</span>
+              </button>
+              <button class="sui-btn sui-btn--secondary sui-btn--lg" id="releaseNotesBtn">Release Notes</button>
+              <a class="sui-btn sui-btn--secondary sui-btn--lg" id="fallbackReleaseLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">GitHub Release Page</a>
+            </div>
+
+            <div class="dl-progress" id="dlProgressWrap">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem;">
+                <span id="dlStatusText">Downloading...</span>
+                <strong id="dlPctText" style="color:var(--accent-primary);">0%</strong>
+              </div>
+              <div class="dl-bar"><div class="dl-bar-fill" id="dlProgressFill"></div></div>
+            </div>
+
+            <div class="checksum-box" id="checksumRow" style="display:none;">
+              <span>SHA-256:</span>
+              <code id="relSha256"></code>
+              <button class="sui-btn sui-btn--secondary sui-btn--sm" id="copyShaBtn">Copy</button>
+            </div>
+          </div>
+
+          <div class="pipeline-box">
+            <strong style="font-size:0.9rem;">Quick Installation</strong>
+            <div class="pipeline-step"><span>1. Download &amp; extract the ZIP archive</span><span class="sui-badge">x64</span></div>
+            <div class="pipeline-step"><span>2. Run <code>Setup.bat</code></span><span class="sui-badge sui-badge--brand">Local</span></div>
+            <div class="pipeline-step"><span>3. Launch IMAGINE from Desktop</span><span class="sui-badge sui-badge--success">Ready</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SaaS Footer -->
+  <footer class="sui-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <img src="assets/logo.png" alt="IMAGINE Logo" class="brand-logo-img" style="width:28px;height:28px;" />
+            <span class="brand-name">IMAGINE</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--fg-muted); max-width:290px;">
+            Transform Every Pixel. Elevate Every Frame. Local AI Image &amp; Video Upscaling for Windows.
+          </p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="#showcase">Image &amp; Video Studio</a>
+          <a href="#features">Features</a>
+          <a href="#workflow">How It Works</a>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <a href="#download">Windows Download</a>
+          <a href="#requirements">System Requirements</a>
+          <button type="button" id="footerReleaseNotesBtn">Release Notes</button>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <button type="button" data-modal="privacy">Privacy Policy</button>
+          <button type="button" data-modal="terms">Terms of Use</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 IMAGINE. All rights reserved.</span>
+        <span>Windows 10 &amp; Windows 11 (64-bit)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Release Notes</h3>
+        <button class="sui-btn sui-btn--secondary sui-btn--sm" id="closeModalBtn">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="sui-toast" id="suiToast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

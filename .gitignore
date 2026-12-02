@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Build, Dist, Installer & Large Binaries
+build/
+dist/
+dist_imagine/
+*.spec.bak
+*.exe
+*.dll
+*.zip
+models/*.bin
+
+# Flutter Build & Tooling Caches
+flutter_app/.dart_tool/
+flutter_app/build/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+
+# Runtime Data, Logs & Scratch
+logs/
+app_data/
+output/
+inimage/
+scratch/
+*.log
+
+# Secrets & Environment Files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials.json
+*secret*.json
+
+# OS / IDE / Tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.wrangler/
